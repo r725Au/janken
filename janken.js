@@ -83,23 +83,28 @@ function color(judge) {
    // 一旦クラスを全部消す
   result.classList.remove("win", "lose", "draw");
   if (judge === "勝ち") {
-    result.textContent = "勝ち"
     result.classList.add("win");
   }else if (judge === "負け") {
-    result.textContent = "負け…";
     result.classList.add("lose");
 
   } else if (judge === "あいこ") {
-    result.textContent = "あいこ";
     result.classList.add("draw");
   }
 
 }
 
 
-//背景変化
-const btn = document.getElementById("cheatMode");
+const cheats = document.getElementById("cheatMode");
+let cheatModes = false;
 
-btn.addEventListener("click", () => {
-  document.body.classList.add("cheat-active")
-})
+cheats.addEventListener("click", () => {
+  cheatModes = !cheatModes; // true / false を反転
+
+  if (cheatModes) {
+    document.body.classList.add("cheat-active");
+  } else {
+    document.body.classList.remove("cheat-active");
+  }
+
+  console.log(cheatModes);
+});
